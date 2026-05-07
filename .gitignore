@@ -1,0 +1,5 @@
+.vercel
+.claude/
+.workflow/
+outputs/
+.DS_Store

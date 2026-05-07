@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>주먹 북마클릿 설치</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    max-width: 640px; margin: 40px auto; padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh; color: white;
+  }
+  .card {
+    background: white; color: #333;
+    border-radius: 16px; padding: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  .sub { color: #666; margin-bottom: 24px; }
+  .bookmarklet {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white !important;
+    padding: 16px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 16px 0;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  }
+  ol { line-height: 2; padding-left: 20px; }
+  ol li { margin-bottom: 8px; }
+  kbd {
+    background: #eee; padding: 2px 8px;
+    border-radius: 4px; font-family: monospace;
+    border: 1px solid #ccc;
+  }
+  .tip {
+    background: #fff8dc; border-left: 4px solid #ffc107;
+    padding: 12px 16px; margin-top: 24px; border-radius: 4px;
+    font-size: 14px; color: #555;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>👊 주먹 부수기 북마클릿</h1>
+<p class="sub">아래 버튼을 북마크바로 드래그하면 어떤 웹페이지에서도 사용할 수 있어요!</p>
+
+<a class="bookmarklet" href="javascript:(function(){if(window.__fistActive)return;window.__fistActive=true;var s=document.createElement('style');s.textContent='@keyframes fistSmash{0%{top:-250px;transform:translateX(-50%) rotate(-10deg) scale(.8)}60%{top:35%;transform:translateX(-50%) rotate(5deg) scale(1.2)}75%{top:38%;transform:translateX(-50%) rotate(-3deg) scale(1.15)}100%{top:-250px;transform:translateX(-50%) rotate(-10deg) scale(.8)}}@keyframes fistImpact{0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:0}30%{transform:translate(-50%,-50%) scale(1.3) rotate(20deg);opacity:1}100%{transform:translate(-50%,-50%) scale(2) rotate(40deg);opacity:0}}@keyframes fistShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-15px,10px)}40%{transform:translate(15px,-10px)}60%{transform:translate(-10px,15px)}80%{transform:translate(10px,-5px)}}.fist-shake{animation:fistShake .4s}';document.head.appendChild(s);var f=document.createElement('div');f.textContent='👊';f.style.cssText='position:fixed;font-size:200px;top:-250px;left:50%;transform:translateX(-50%) rotate(-10deg);z-index:2147483647;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));display:none';document.body.appendChild(f);var i=document.createElement('div');i.textContent='💥';i.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:300px;z-index:2147483646;pointer-events:none;opacity:0';document.body.appendChild(i);var rb=document.createElement('button');rb.textContent='🔄 다시 모으기';rb.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:white;color:#667eea;border:none;padding:14px 28px;border-radius:50px;font-size:16px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3);cursor:pointer;z-index:2147483647;opacity:0;transition:transform .4s cubic-bezier(.68,-.55,.27,1.55),opacity .4s;pointer-events:none';document.body.appendChild(rb);var busy=false,smashed=false,scattered=[];var AC=window.AudioContext||window.webkitAudioContext,actx;function gc(){if(!AC)return null;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();return actx}function ssnd(){try{var c=gc();if(!c)return;var n=c.currentTime;var ms=c.createGain();ms.gain.value=.65;ms.connect(c.destination);var cm=c.createDynamicsCompressor();cm.threshold.value=-20;cm.knee.value=15;cm.ratio.value=5;cm.attack.value=.003;cm.release.value=.3;cm.connect(ms);var ds=c.createWaveShaper();var cv=new Float32Array(2048);for(var j=0;j<2048;j++){var x=(j/1024)-1;cv[j]=Math.tanh(x*2)}ds.curve=cv;ds.oversample='4x';var dg=c.createGain();dg.gain.value=.55;ds.connect(dg);dg.connect(cm);var bs1=Math.floor(c.sampleRate*.1);var b1=c.createBuffer(1,bs1,c.sampleRate);var d1=b1.getChannelData(0);for(var k=0;k<bs1;k++)d1[k]=(Math.random()*2-1)*Math.pow(1-k/bs1,2.5);var s1=c.createBufferSource();s1.buffer=b1;var hp1=c.createBiquadFilter();hp1.type='highpass';hp1.frequency.value=500;var ng1=c.createGain();ng1.gain.setValueAtTime(.55,n);ng1.gain.exponentialRampToValueAtTime(.001,n+.12);s1.connect(hp1);hp1.connect(ng1);ng1.connect(cm);s1.start(n);var o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.setValueAtTime(75,n);o2.frequency.exponentialRampToValueAtTime(18,n+1.4);g2.gain.setValueAtTime(.0001,n);g2.gain.linearRampToValueAtTime(1,n+.01);g2.gain.exponentialRampToValueAtTime(.001,n+1.6);o2.connect(g2);g2.connect(cm);o2.start(n);o2.stop(n+1.6);var o3=c.createOscillator(),g3=c.createGain();o3.type='sawtooth';o3.frequency.setValueAtTime(160,n);o3.frequency.exponentialRampToValueAtTime(35,n+.5);g3.gain.setValueAtTime(.0001,n);g3.gain.linearRampToValueAtTime(.55,n+.005);g3.gain.exponentialRampToValueAtTime(.001,n+.8);o3.connect(g3);g3.connect(ds);o3.start(n);o3.stop(n+.8);var bs4=Math.floor(c.sampleRate*1.8);var b4=c.createBuffer(1,bs4,c.sampleRate);var d4=b4.getChannelData(0);for(var m=0;m<bs4;m++)d4[m]=(Math.random()*2-1)*Math.pow(1-m/bs4,1.3);var s4=c.createBufferSource();s4.buffer=b4;var lp4=c.createBiquadFilter();lp4.type='lowpass';lp4.frequency.setValueAtTime(3500,n+.03);lp4.frequency.exponentialRampToValueAtTime(120,n+1.7);lp4.Q.value=1.5;var ng4=c.createGain();ng4.gain.setValueAtTime(0,n);ng4.gain.linearRampToValueAtTime(.5,n+.06);ng4.gain.linearRampToValueAtTime(.35,n+.6);ng4.gain.exponentialRampToValueAtTime(.001,n+1.8);s4.connect(lp4);lp4.connect(ng4);ng4.connect(cm);s4.start(n)}catch(e){}}function rsnd(){try{var c=gc();if(!c)return;var n=c.currentTime;var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(100,n);o.frequency.exponentialRampToValueAtTime(800,n+.5);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.3,n+.25);g.gain.exponentialRampToValueAtTime(.001,n+.6);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.6)}catch(e){}}function smash(){if(busy||smashed)return;busy=true;f.style.display='block';f.style.animation='none';void f.offsetWidth;f.style.animation='fistSmash .5s cubic-bezier(.68,-.55,.27,1.55) forwards';setTimeout(function(){i.style.animation='none';void i.offsetWidth;i.style.animation='fistImpact .6s ease-out forwards';ssnd();document.body.classList.add('fist-shake');setTimeout(function(){document.body.classList.remove('fist-shake')},400);var els=Array.from(document.body.querySelectorAll('*')).filter(function(e){if(e===f||e===i||e===rb||e.contains(f))return false;if(['SCRIPT','STYLE','META','LINK','HTML','HEAD','BODY'].indexOf(e.tagName)>=0)return false;var r=e.getBoundingClientRect();if(r.width===0||r.height===0)return false;if(r.bottom<0||r.top>window.innerHeight)return false;return e.children.length===0||e.tagName==='IMG'||e.tagName==='SVG'});els.forEach(function(e){var o={el:e,transform:e.style.transform,opacity:e.style.opacity,transition:e.style.transition,pointerEvents:e.style.pointerEvents};scattered.push(o);var a=(Math.random()-.5)*Math.PI*1.4-Math.PI/2;var p=400+Math.random()*600;var dx=Math.cos(a)*p;var dy=Math.sin(a)*p;var rot=(Math.random()-.5)*1440;e.style.transition='transform 1.4s cubic-bezier(.25,.1,.25,1),opacity 1.4s';e.style.transform=(o.transform?o.transform+' ':'')+'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)';e.style.opacity='0';e.style.pointerEvents='none'});setTimeout(function(){rb.style.transform='translateX(-50%) translateY(0)';rb.style.opacity='1';rb.style.pointerEvents='auto';smashed=true},1400)},300);setTimeout(function(){busy=false;f.style.display='none'},800)}function restore(){if(busy||!smashed)return;busy=true;rsnd();rb.style.transform='translateX(-50%) translateY(-80px)';rb.style.opacity='0';rb.style.pointerEvents='none';scattered.forEach(function(o){o.el.style.transition='transform .8s cubic-bezier(.25,.1,.25,1),opacity .8s';o.el.style.transform=o.transform;o.el.style.opacity=o.opacity;o.el.style.pointerEvents=o.pointerEvents});setTimeout(function(){scattered.forEach(function(o){o.el.style.transition=o.transition});scattered=[];smashed=false;busy=false},900)}rb.onclick=restore;document.addEventListener('keydown',function(e){if(e.shiftKey&&e.key==='Enter'){e.preventDefault();if(smashed)restore();else smash()}},true);var t=document.createElement('div');t.textContent='👊 Ready! Press Shift+Enter';t.style.cssText='position:fixed;top:20px;right:20px;background:rgba(0,0,0,.8);color:white;padding:10px 20px;border-radius:20px;z-index:2147483647;font-family:sans-serif;font-size:14px';document.body.appendChild(t);setTimeout(function(){t.style.transition='opacity .5s';t.style.opacity='0';setTimeout(function(){t.remove()},500)},2500)})();">👊 주먹 부수기</a>
+
+<h2 style="font-size:20px;margin-top:24px;">설치 방법</h2>
+<ol>
+  <li>먼저 북마크바를 켜주세요: <kbd class="mod-key">⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></li>
+  <li>위의 <strong>"👊 주먹 부수기"</strong> 버튼을 북마크바로 <strong>드래그</strong>하세요</li>
+  <li>아무 웹페이지나 열어서 그 북마크를 <strong>클릭</strong>하세요</li>
+  <li><kbd>Shift</kbd> + <kbd class="enter-key">Return</kbd>을 누르면 발동! 💥</li>
+</ol>
+
+<div class="tip">
+  💡 <strong>팁:</strong> 부순 뒤 화면 상단의 <strong>"🔄 다시 모으기"</strong> 버튼을 누르면 원래대로 돌아옵니다.
+  네이버, 구글, 뉴스 사이트 등 어디서든 작동해요!
+</div>
+</div>
+
+<script>
+(function(){
+  var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) {
+    document.querySelectorAll('.mod-key').forEach(function(el){ el.textContent = 'Ctrl'; });
+    document.querySelectorAll('.enter-key').forEach(function(el){ el.textContent = 'Enter'; });
+  }
+})();
+</script>
+
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

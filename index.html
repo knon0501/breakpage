@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break Page - Smash Any Webpage 👊</title>
+<meta name="description" content="Stress relief! Smash any webpage with your fist. Install in 3 seconds.">
+<meta property="og:title" content="Break Page - Smash Any Webpage 👊">
+<meta property="og:description" content="Stress relief! Smash any webpage with your fist. 3-second install.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Break Page 👊">
+<meta name="twitter:description" content="Smash any webpage with your fist!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👊</text></svg>">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gradient-start: #667eea;
+    --gradient-end: #764ba2;
+    --text-dark: #333333;
+    --text-sub: #666666;
+    --bg-light: #f8f9fa;
+    --radius: 16px;
+    --max-width: 800px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== LANG TOGGLE ===== */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px;
+    padding: 6px 4px;
+    display: flex;
+    gap: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    padding: 6px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .lang-toggle button.active {
+    background: white;
+    color: var(--gradient-start);
+  }
+
+  /* when scrolled past hero, switch to dark style */
+  .lang-toggle.on-light {
+    background: rgba(0,0,0,0.06);
+    border-color: rgba(0,0,0,0.1);
+  }
+
+  .lang-toggle.on-light button {
+    color: rgba(0,0,0,0.4);
+  }
+
+  .lang-toggle.on-light button.active {
+    background: var(--gradient-start);
+    color: white;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-emoji {
+    font-size: 80px;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: white;
+    color: var(--gradient-start);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 18px 56px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2s ease-in-out infinite;
+    position: relative;
+    z-index: 10;
+  }
+
+  .cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .cta-button:active {
+    transform: scale(0.98);
+  }
+
+  .hero-hint {
+    margin-top: 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .hero-hint kbd {
+    background: rgba(255,255,255,0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 8px 16px;
+    z-index: 10;
+    animation: fadeInUp 0.8s ease-out 0.6s both, scrollFloat 2s ease-in-out 1.4s infinite;
+    transition: opacity 0.4s ease;
+  }
+
+  .scroll-indicator:hover {
+    color: white;
+  }
+
+  .scroll-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scroll-indicator-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -6px;
+  }
+
+  .hero-peek {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.08) 100%);
+    pointer-events: none;
+  }
+
+  /* ===== SMASH OVERLAY ===== */
+  .smash-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 9998;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .smash-overlay.visible {
+    display: flex;
+  }
+
+  .smash-result {
+    font-size: 48px;
+    color: white;
+    font-weight: 800;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    margin-bottom: 24px;
+  }
+
+  .reset-button {
+    background: white;
+    color: var(--gradient-start);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  .reset-button:hover {
+    transform: scale(1.05);
+  }
+
+  /* ===== INSTALL SECTION ===== */
+  .install {
+    background: white;
+    padding: 80px 20px;
+  }
+
+  .install-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .install h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: var(--text-dark);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+
+  .step {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .step-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+  }
+
+  .step-desc kbd {
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    border: 1px solid #ddd;
+    font-size: 13px;
+  }
+
+  /* Bookmarklet button */
+  .bookmarklet-area {
+    margin-top: 24px;
+  }
+
+  .bookmarklet-link {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white !important;
+    text-decoration: none;
+    padding: 20px 48px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: grab;
+  }
+
+  .bookmarklet-link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
+  }
+
+  .bookmarklet-link:active {
+    cursor: grabbing;
+  }
+
+  .drag-hint {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-sub);
+    animation: nudge 2s ease-in-out infinite;
+  }
+
+  .tip-box {
+    background: #fff8dc;
+    border-left: 4px solid #ffc107;
+    padding: 16px 20px;
+    margin-top: 40px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #555;
+    text-align: left;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #1a1a2e;
+    padding: 32px 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 8px 40px rgba(102,126,234,0.5); }
+  }
+
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes scrollFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  @keyframes fistSmash {
+    0% { top: -250px; transform: translateX(-50%) rotate(-10deg) scale(.8); }
+    60% { top: 35%; transform: translateX(-50%) rotate(5deg) scale(1.2); }
+    75% { top: 38%; transform: translateX(-50%) rotate(-3deg) scale(1.15); }
+    100% { top: -250px; transform: translateX(-50%) rotate(-10deg) scale(.8); }
+  }
+
+  @keyframes fistImpact {
+    0% { transform: translate(-50%,-50%) scale(0) rotate(0); opacity: 0; }
+    30% { transform: translate(-50%,-50%) scale(1.3) rotate(20deg); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(2) rotate(40deg); opacity: 0; }
+  }
+
+  @keyframes fistShake {
+    0%, 100% { transform: translate(0,0); }
+    20% { transform: translate(-15px, 10px); }
+    40% { transform: translate(15px, -10px); }
+    60% { transform: translate(-10px, 15px); }
+    80% { transform: translate(10px, -5px); }
+  }
+
+  .fist-shake { animation: fistShake .4s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    .hero-sub { font-size: 16px; }
+    .hero-emoji { font-size: 60px; }
+    .cta-button { font-size: 18px; padding: 16px 40px; }
+    .install { padding: 48px 20px; }
+    .install h2 { font-size: 22px; margin-bottom: 32px; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .bookmarklet-link { font-size: 18px; padding: 16px 36px; }
+    .smash-result { font-size: 32px; }
+    .scroll-indicator { bottom: 16px; font-size: 12px; }
+    .scroll-indicator-arrow { width: 18px; height: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-emoji, .cta-button, .drag-hint, .scroll-indicator { animation: none; }
+    .step { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG TOGGLE -->
+<div class="lang-toggle" id="langToggle">
+  <button data-lang="en" class="active">EN</button>
+  <button data-lang="ko">한국어</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-emoji" aria-hidden="true">👊</div>
+  <h1 data-i18n="hero-title">Smash Any Webpage</h1>
+  <p class="hero-sub" data-i18n="hero-sub">One fist is all you need</p>
+  <button class="cta-button" id="smashBtn" data-i18n="cta">Smash Now 💥</button>
+  <p class="hero-hint"><span data-i18n="hero-hint">or press</span> <kbd>Shift</kbd> + <kbd>Enter</kbd></p>
+
+  <button class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to install guide">
+    <span data-i18n="scroll-hint">Install Guide</span>
+    <span class="scroll-indicator-arrow" aria-hidden="true"></span>
+  </button>
+  <div class="hero-peek" aria-hidden="true"></div>
+</section>
+
+<!-- SMASH OVERLAY (shown after smash) -->
+<div class="smash-overlay" id="smashOverlay">
+  <div class="smash-result" data-i18n="smash-result">💥 Smashed!</div>
+  <button class="reset-button" id="resetBtn" data-i18n="reset-btn">🔄 Put It Back</button>
+</div>
+
+<!-- INSTALL GUIDE -->
+<section class="install" id="install">
+  <div class="install-inner">
+    <h2 data-i18n="install-title">Install in 3 Seconds</h2>
+    <div class="steps">
+      <div class="step" data-step="1">
+        <div class="step-icon" aria-hidden="true">⌨️</div>
+        <div class="step-title" data-i18n="step1-title">1. Show Bookmark Bar</div>
+        <div class="step-desc"><kbd class="mod-key">⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-icon" aria-hidden="true">👆</div>
+        <div class="step-title" data-i18n="step2-title">2. Drag the Button</div>
+        <div class="step-desc" data-i18n="step2-desc">Drag the button below to your bookmark bar</div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-icon" aria-hidden="true">💥</div>
+        <div class="step-title" data-i18n="step3-title">3. Smash!</div>
+        <div class="step-desc" data-i18n="step3-desc">Click it on any page, then<br><kbd>Shift</kbd> + <kbd>Enter</kbd></div>
+      </div>
+    </div>
+
+    <div class="bookmarklet-area">
+      <a class="bookmarklet-link" data-i18n="bookmarklet" href="javascript:(function(){if(window.__fistActive)return;window.__fistActive=true;var s=document.createElement('style');s.textContent='@keyframes fistSmash{0%{top:-250px;transform:translateX(-50%) rotate(-10deg) scale(.8)}60%{top:35%;transform:translateX(-50%) rotate(5deg) scale(1.2)}75%{top:38%;transform:translateX(-50%) rotate(-3deg) scale(1.15)}100%{top:-250px;transform:translateX(-50%) rotate(-10deg) scale(.8)}}@keyframes fistImpact{0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:0}30%{transform:translate(-50%,-50%) scale(1.3) rotate(20deg);opacity:1}100%{transform:translate(-50%,-50%) scale(2) rotate(40deg);opacity:0}}@keyframes fistShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-15px,10px)}40%{transform:translate(15px,-10px)}60%{transform:translate(-10px,15px)}80%{transform:translate(10px,-5px)}}.fist-shake{animation:fistShake .4s}';document.head.appendChild(s);var f=document.createElement('div');f.textContent='👊';f.style.cssText='position:fixed;font-size:200px;top:-250px;left:50%;transform:translateX(-50%) rotate(-10deg);z-index:2147483647;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));display:none';document.body.appendChild(f);var i=document.createElement('div');i.textContent='💥';i.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:300px;z-index:2147483646;pointer-events:none;opacity:0';document.body.appendChild(i);var rb=document.createElement('button');rb.textContent='🔄 Put It Back';rb.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:white;color:#667eea;border:none;padding:14px 28px;border-radius:50px;font-size:16px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3);cursor:pointer;z-index:2147483647;opacity:0;transition:transform .4s cubic-bezier(.68,-.55,.27,1.55),opacity .4s;pointer-events:none';document.body.appendChild(rb);var busy=false,smashed=false,scattered=[];var AC=window.AudioContext||window.webkitAudioContext,actx;function gc(){if(!AC)return null;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();return actx}function ssnd(){try{var c=gc();if(!c)return;var n=c.currentTime;var ms=c.createGain();ms.gain.value=.65;ms.connect(c.destination);var cm=c.createDynamicsCompressor();cm.threshold.value=-20;cm.knee.value=15;cm.ratio.value=5;cm.attack.value=.003;cm.release.value=.3;cm.connect(ms);var ds=c.createWaveShaper();var cv=new Float32Array(2048);for(var j=0;j<2048;j++){var x=(j/1024)-1;cv[j]=Math.tanh(x*2)}ds.curve=cv;ds.oversample='4x';var dg=c.createGain();dg.gain.value=.55;ds.connect(dg);dg.connect(cm);var bs1=Math.floor(c.sampleRate*.1);var b1=c.createBuffer(1,bs1,c.sampleRate);var d1=b1.getChannelData(0);for(var k=0;k<bs1;k++)d1[k]=(Math.random()*2-1)*Math.pow(1-k/bs1,2.5);var s1=c.createBufferSource();s1.buffer=b1;var hp1=c.createBiquadFilter();hp1.type='highpass';hp1.frequency.value=500;var ng1=c.createGain();ng1.gain.setValueAtTime(.55,n);ng1.gain.exponentialRampToValueAtTime(.001,n+.12);s1.connect(hp1);hp1.connect(ng1);ng1.connect(cm);s1.start(n);var o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.setValueAtTime(75,n);o2.frequency.exponentialRampToValueAtTime(18,n+1.4);g2.gain.setValueAtTime(.0001,n);g2.gain.linearRampToValueAtTime(1,n+.01);g2.gain.exponentialRampToValueAtTime(.001,n+1.6);o2.connect(g2);g2.connect(cm);o2.start(n);o2.stop(n+1.6);var o3=c.createOscillator(),g3=c.createGain();o3.type='sawtooth';o3.frequency.setValueAtTime(160,n);o3.frequency.exponentialRampToValueAtTime(35,n+.5);g3.gain.setValueAtTime(.0001,n);g3.gain.linearRampToValueAtTime(.55,n+.005);g3.gain.exponentialRampToValueAtTime(.001,n+.8);o3.connect(g3);g3.connect(ds);o3.start(n);o3.stop(n+.8);var bs4=Math.floor(c.sampleRate*1.8);var b4=c.createBuffer(1,bs4,c.sampleRate);var d4=b4.getChannelData(0);for(var m=0;m<bs4;m++)d4[m]=(Math.random()*2-1)*Math.pow(1-m/bs4,1.3);var s4=c.createBufferSource();s4.buffer=b4;var lp4=c.createBiquadFilter();lp4.type='lowpass';lp4.frequency.setValueAtTime(3500,n+.03);lp4.frequency.exponentialRampToValueAtTime(120,n+1.7);lp4.Q.value=1.5;var ng4=c.createGain();ng4.gain.setValueAtTime(0,n);ng4.gain.linearRampToValueAtTime(.5,n+.06);ng4.gain.linearRampToValueAtTime(.35,n+.6);ng4.gain.exponentialRampToValueAtTime(.001,n+1.8);s4.connect(lp4);lp4.connect(ng4);ng4.connect(cm);s4.start(n)}catch(e){}}function rsnd(){try{var c=gc();if(!c)return;var n=c.currentTime;var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(100,n);o.frequency.exponentialRampToValueAtTime(800,n+.5);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.3,n+.25);g.gain.exponentialRampToValueAtTime(.001,n+.6);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.6)}catch(e){}}function smash(){if(busy||smashed)return;busy=true;f.style.display='block';f.style.animation='none';void f.offsetWidth;f.style.animation='fistSmash .5s cubic-bezier(.68,-.55,.27,1.55) forwards';setTimeout(function(){i.style.animation='none';void i.offsetWidth;i.style.animation='fistImpact .6s ease-out forwards';ssnd();document.body.classList.add('fist-shake');setTimeout(function(){document.body.classList.remove('fist-shake')},400);var els=Array.from(document.body.querySelectorAll('*')).filter(function(e){if(e===f||e===i||e===rb||e.contains(f))return false;if(['SCRIPT','STYLE','META','LINK','HTML','HEAD','BODY'].indexOf(e.tagName)>=0)return false;var r=e.getBoundingClientRect();if(r.width===0||r.height===0)return false;if(r.bottom<0||r.top>window.innerHeight)return false;return e.children.length===0||e.tagName==='IMG'||e.tagName==='SVG'});els.forEach(function(e){var o={el:e,transform:e.style.transform,opacity:e.style.opacity,transition:e.style.transition,pointerEvents:e.style.pointerEvents};scattered.push(o);var a=(Math.random()-.5)*Math.PI*1.4-Math.PI/2;var p=400+Math.random()*600;var dx=Math.cos(a)*p;var dy=Math.sin(a)*p;var rot=(Math.random()-.5)*1440;e.style.transition='transform 1.4s cubic-bezier(.25,.1,.25,1),opacity 1.4s';e.style.transform=(o.transform?o.transform+' ':'')+'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)';e.style.opacity='0';e.style.pointerEvents='none'});setTimeout(function(){rb.style.transform='translateX(-50%) translateY(0)';rb.style.opacity='1';rb.style.pointerEvents='auto';smashed=true},1400)},300);setTimeout(function(){busy=false;f.style.display='none'},800)}function restore(){if(busy||!smashed)return;busy=true;rsnd();rb.style.transform='translateX(-50%) translateY(-80px)';rb.style.opacity='0';rb.style.pointerEvents='none';scattered.forEach(function(o){o.el.style.transition='transform .8s cubic-bezier(.25,.1,.25,1),opacity .8s';o.el.style.transform=o.transform;o.el.style.opacity=o.opacity;o.el.style.pointerEvents=o.pointerEvents});setTimeout(function(){scattered.forEach(function(o){o.el.style.transition=o.transition});scattered=[];smashed=false;busy=false},900)}rb.onclick=restore;document.addEventListener('keydown',function(e){if(e.shiftKey&&e.key==='Enter'){e.preventDefault();if(smashed)restore();else smash()}},true);var t=document.createElement('div');t.textContent='👊 Ready! Press Shift+Enter';t.style.cssText='position:fixed;top:20px;right:20px;background:rgba(0,0,0,.8);color:white;padding:10px 20px;border-radius:20px;z-index:2147483647;font-family:sans-serif;font-size:14px';document.body.appendChild(t);setTimeout(function(){t.style.transition='opacity .5s';t.style.opacity='0';setTimeout(function(){t.remove()},500)},2500)})();">👊 Break Page</a>
+      <p class="drag-hint" data-i18n="drag-hint">↑ Drag this button to your bookmark bar</p>
+    </div>
+
+    <div class="tip-box">
+      <span data-i18n="tip">💡 <strong>Tip:</strong> Works on any site — Google, YouTube, Reddit, news sites, you name it! Just refresh to restore the page.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Made with 👊 by breakpage
+</footer>
+
+<!-- FIST ELEMENTS (for demo) -->
+<div id="fistEl" style="position:fixed;font-size:200px;top:-250px;left:50%;transform:translateX(-50%) rotate(-10deg);z-index:2147483647;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));display:none;">👊</div>
+<div id="impactEl" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:300px;z-index:2147483646;pointer-events:none;opacity:0;">💥</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // === OS DETECTION ===
+  var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) {
+    document.querySelectorAll('.mod-key').forEach(function(el) {
+      el.textContent = 'Ctrl';
+    });
+  }
+
+  // === I18N ===
+  var translations = {
+    en: {
+      'hero-title': 'Smash Any Webpage',
+      'hero-sub': 'One fist is all you need',
+      'cta': 'Smash Now 💥',
+      'hero-hint': 'or press',
+      'smash-result': '💥 Smashed!',
+      'reset-btn': '🔄 Put It Back',
+      'install-title': 'Install in 3 Seconds',
+      'step1-title': '1. Show Bookmark Bar',
+      'step2-title': '2. Drag the Button',
+      'step2-desc': 'Drag the button below to your bookmark bar',
+      'step3-title': '3. Smash!',
+      'step3-desc': 'Click it on any page, then<br><kbd>Shift</kbd> + <kbd>Enter</kbd>',
+      'bookmarklet': '👊 Break Page',
+      'drag-hint': '↑ Drag this button to your bookmark bar',
+      'tip': '💡 <strong>Tip:</strong> Works on any site — Google, YouTube, Reddit, news sites, you name it! Click the <strong>"🔄 Put It Back"</strong> button at the top to restore.',
+      'scroll-hint': 'Install Guide',
+      'page-title': 'Break Page - Smash Any Webpage 👊'
+    },
+    ko: {
+      'hero-title': '웹 페이지를 부숴보세요',
+      'hero-sub': '주먹 하나면 충분합니다',
+      'cta': '지금 부수기 💥',
+      'hero-hint': '또는',
+      'smash-result': '💥 부서졌다!',
+      'reset-btn': '🔄 다시 모으기',
+      'install-title': '3초면 설치 끝',
+      'step1-title': '1. 북마크바 켜기',
+      'step2-title': '2. 버튼 드래그',
+      'step2-desc': '아래 버튼을 북마크바로 끌어다 놓으세요',
+      'step3-title': '3. 발동!',
+      'step3-desc': '아무 페이지에서 클릭 후<br><kbd>Shift</kbd> + <kbd>Enter</kbd>',
+      'bookmarklet': '👊 주먹 부수기',
+      'drag-hint': '↑ 이 버튼을 북마크바로 드래그하세요',
+      'tip': '💡 <strong>팁:</strong> 네이버, 구글, 유튜브, 뉴스 사이트 등 어디서든 작동해요! 부순 뒤 화면 상단의 <strong>"🔄 다시 모으기"</strong> 버튼을 누르면 원래대로 돌아옵니다.',
+      'scroll-hint': '설치 가이드',
+      'page-title': '주먹 부수기 - 웹 페이지를 부숴보세요 👊'
+    }
+  };
+
+  var currentLang = localStorage.getItem('bp-lang') || 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('bp-lang', lang);
+    document.documentElement.lang = lang;
+    document.title = translations[lang]['page-title'];
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    // Update toggle buttons
+    document.querySelectorAll('#langToggle button').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+
+  // Init language
+  setLang(currentLang);
+
+  // Toggle click handler
+  document.getElementById('langToggle').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-lang]');
+    if (btn) setLang(btn.getAttribute('data-lang'));
+  });
+
+  // Switch toggle style when scrolling past hero
+  var langToggle = document.getElementById('langToggle');
+  var hero = document.getElementById('hero');
+  var toggleObserver = new IntersectionObserver(function(entries) {
+    langToggle.classList.toggle('on-light', !entries[0].isIntersecting);
+  }, { threshold: 0 });
+  toggleObserver.observe(hero);
+
+  // === SCROLL INDICATOR ===
+  var scrollIndicator = document.getElementById('scrollIndicator');
+  var installSection = document.getElementById('install');
+
+  scrollIndicator.addEventListener('click', function() {
+    installSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 80) {
+      scrollIndicator.classList.add('hidden');
+    } else {
+      scrollIndicator.classList.remove('hidden');
+    }
+  }, { passive: true });
+
+  // === SOUND ===
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx;
+  function getCtx() {
+    if (!AC) return null;
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function playSmashSound() {
+    var ctx = getCtx();
+    if (!ctx) return;
+    var n = ctx.currentTime;
+
+    // Master
+    var master = ctx.createGain();
+    master.gain.value = 0.65;
+    master.connect(ctx.destination);
+
+    // Gentle compressor for cohesion
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -20;
+    comp.knee.value = 15;
+    comp.ratio.value = 5;
+    comp.attack.value = 0.003;
+    comp.release.value = 0.3;
+    comp.connect(master);
+
+    // Mild distortion bus
+    var dist = ctx.createWaveShaper();
+    var curve = new Float32Array(2048);
+    for (var i = 0; i < 2048; i++) {
+      var x = (i / 1024) - 1;
+      curve[i] = Math.tanh(x * 2);
+    }
+    dist.curve = curve;
+    dist.oversample = '4x';
+    var distOut = ctx.createGain();
+    distOut.gain.value = 0.55;
+    dist.connect(distOut).connect(comp);
+
+    // L1 — Detonation crack (sharp short bright burst)
+    var bs1 = Math.floor(ctx.sampleRate * 0.1);
+    var b1 = ctx.createBuffer(1, bs1, ctx.sampleRate);
+    var d1 = b1.getChannelData(0);
+    for (var k = 0; k < bs1; k++) d1[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / bs1, 2.5);
+    var s1 = ctx.createBufferSource(); s1.buffer = b1;
+    var hp1 = ctx.createBiquadFilter(); hp1.type = 'highpass';
+    hp1.frequency.value = 500;
+    var ng1 = ctx.createGain();
+    ng1.gain.setValueAtTime(0.55, n);
+    ng1.gain.exponentialRampToValueAtTime(0.001, n + 0.12);
+    s1.connect(hp1).connect(ng1).connect(comp);
+    s1.start(n);
+
+    // L2 — Sub-bass earth-shake (massive long sine sweep)
+    var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(75, n);
+    o2.frequency.exponentialRampToValueAtTime(18, n + 1.4);
+    g2.gain.setValueAtTime(0.0001, n);
+    g2.gain.linearRampToValueAtTime(1.0, n + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.001, n + 1.6);
+    o2.connect(g2).connect(comp);
+    o2.start(n); o2.stop(n + 1.6);
+
+    // L3 — Body punch (distorted sawtooth swoop)
+    var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+    o3.type = 'sawtooth';
+    o3.frequency.setValueAtTime(160, n);
+    o3.frequency.exponentialRampToValueAtTime(35, n + 0.5);
+    g3.gain.setValueAtTime(0.0001, n);
+    g3.gain.linearRampToValueAtTime(0.55, n + 0.005);
+    g3.gain.exponentialRampToValueAtTime(0.001, n + 0.8);
+    o3.connect(g3).connect(dist);
+    o3.start(n); o3.stop(n + 0.8);
+
+    // L4 — Long rumble tail (aftermath: lowpass sweep noise)
+    var bs4 = Math.floor(ctx.sampleRate * 1.8);
+    var b4 = ctx.createBuffer(1, bs4, ctx.sampleRate);
+    var d4 = b4.getChannelData(0);
+    for (var k = 0; k < bs4; k++) d4[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / bs4, 1.3);
+    var s4 = ctx.createBufferSource(); s4.buffer = b4;
+    var lp4 = ctx.createBiquadFilter(); lp4.type = 'lowpass';
+    lp4.frequency.setValueAtTime(3500, n + 0.03);
+    lp4.frequency.exponentialRampToValueAtTime(120, n + 1.7);
+    lp4.Q.value = 1.5;
+    var ng4 = ctx.createGain();
+    ng4.gain.setValueAtTime(0, n);
+    ng4.gain.linearRampToValueAtTime(0.5, n + 0.06);
+    ng4.gain.linearRampToValueAtTime(0.35, n + 0.6);
+    ng4.gain.exponentialRampToValueAtTime(0.001, n + 1.8);
+    s4.connect(lp4).connect(ng4).connect(comp);
+    s4.start(n);
+  }
+  function playRestoreSound() {
+    var ctx = getCtx();
+    if (!ctx) return;
+    var n = ctx.currentTime;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(100, n);
+    o.frequency.exponentialRampToValueAtTime(800, n + 0.5);
+    g.gain.setValueAtTime(0.001, n);
+    g.gain.linearRampToValueAtTime(0.3, n + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.001, n + 0.6);
+    o.connect(g).connect(ctx.destination);
+    o.start(n); o.stop(n + 0.6);
+  }
+
+  // === SMASH DEMO ===
+  var smashBtn = document.getElementById('smashBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var overlay = document.getElementById('smashOverlay');
+  var fistEl = document.getElementById('fistEl');
+  var impactEl = document.getElementById('impactEl');
+  var busy = false;
+  var smashed = false;
+
+  function getSmashableElements() {
+    return Array.from(document.body.querySelectorAll('*')).filter(function(e) {
+      if (e === fistEl || e === impactEl || e === overlay || overlay.contains(e)) return false;
+      if (['SCRIPT','STYLE','META','LINK','HTML','HEAD','BODY'].indexOf(e.tagName) >= 0) return false;
+      var r = e.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return false;
+      if (r.bottom < 0 || r.top > window.innerHeight) return false;
+      return e.children.length === 0 || e.tagName === 'IMG' || e.tagName === 'SVG';
+    });
+  }
+
+  function smash() {
+    if (busy || smashed) return;
+    busy = true;
+
+    // Show fist
+    fistEl.style.display = 'block';
+    fistEl.style.animation = 'none';
+    void fistEl.offsetWidth;
+    fistEl.style.animation = 'fistSmash .5s cubic-bezier(.68,-.55,.27,1.55) forwards';
+
+    setTimeout(function() {
+      // Impact
+      impactEl.style.animation = 'none';
+      void impactEl.offsetWidth;
+      impactEl.style.animation = 'fistImpact .6s ease-out forwards';
+
+      playSmashSound();
+
+      // Shake
+      document.body.classList.add('fist-shake');
+      setTimeout(function() {
+        document.body.classList.remove('fist-shake');
+      }, 400);
+
+      // Scatter elements
+      var els = getSmashableElements();
+      els.forEach(function(e) {
+        // Save original styles for reset
+        e.dataset.origTransform = e.style.transform || '';
+        e.dataset.origOpacity = e.style.opacity || '';
+        e.dataset.origTransition = e.style.transition || '';
+        e.dataset.origPointerEvents = e.style.pointerEvents || '';
+
+        var angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
+        var power = 400 + Math.random() * 600;
+        var dx = Math.cos(angle) * power;
+        var dy = Math.sin(angle) * power;
+        var rot = (Math.random() - 0.5) * 1440;
+
+        e.style.transition = 'transform 1.4s cubic-bezier(.25,.1,.25,1), opacity 1.4s';
+        e.style.transform = (e.dataset.origTransform ? e.dataset.origTransform + ' ' : '') +
+          'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+        e.style.opacity = '0';
+        e.style.pointerEvents = 'none';
+      });
+
+      // Show overlay after elements scatter
+      setTimeout(function() {
+        overlay.classList.add('visible');
+        smashed = true;
+        busy = false;
+        fistEl.style.display = 'none';
+      }, 600);
+
+    }, 300);
+  }
+
+  function resetPage() {
+    overlay.classList.remove('visible');
+    playRestoreSound();
+
+    // Restore all elements
+    var els = document.querySelectorAll('[data-orig-transform]');
+    els.forEach(function(e) {
+      e.style.transition = 'transform 0.8s cubic-bezier(.25,.1,.25,1), opacity 0.8s';
+      e.style.transform = e.dataset.origTransform;
+      e.style.opacity = e.dataset.origOpacity || '';
+      e.style.pointerEvents = e.dataset.origPointerEvents || '';
+
+      // Clean up
+      setTimeout(function() {
+        e.style.transition = e.dataset.origTransition || '';
+        delete e.dataset.origTransform;
+        delete e.dataset.origOpacity;
+        delete e.dataset.origTransition;
+        delete e.dataset.origPointerEvents;
+      }, 900);
+    });
+
+    smashed = false;
+  }
+
+  smashBtn.addEventListener('click', smash);
+  resetBtn.addEventListener('click', resetPage);
+
+  // Shift+Enter shortcut
+  document.addEventListener('keydown', function(e) {
+    if (e.shiftKey && e.key === 'Enter') {
+      e.preventDefault();
+      if (smashed) {
+        resetPage();
+      } else {
+        smash();
+      }
+    }
+  }, true);
+
+  // === SCROLL ANIMATIONS ===
+  var steps = document.querySelectorAll('.step');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var delay = (parseInt(entry.target.dataset.step) - 1) * 150;
+        setTimeout(function() {
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  steps.forEach(function(step) {
+    observer.observe(step);
+  });
+
+})();
+</script>
+
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
